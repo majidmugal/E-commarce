@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  background: #222;
+  color: white;
+  padding: 15px;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 50px;
+}
+
+p {
+  text-align: center;
+}
+
+.register-box {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  background: #f4f6f9;
+}
+
+nav {
+  background: #212529;
+  padding: 15px;
+}
+
+nav h2 {
+  color: white;
+  margin: 0;
+}

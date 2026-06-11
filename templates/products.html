@@ -1,0 +1,39 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container">
+  <h2 class="mb-4 text-center">Our Products</h2>
+
+  <div class="row">
+    {% for product in products %}
+
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-lg border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+
+          <p class="card-text text-muted">{{ product.description }}</p>
+
+          <h4 class="text-success">₹ {{ product.price }}</h4>
+        </div>
+
+        <div class="card-footer bg-white border-0">
+          <div class="d-grid gap-2">
+            <a href="/product/{{ product.id }}" class="btn btn-outline-primary btn-sm"> 👁 View </a>
+
+            <a href="/add-to-cart/{{ product.id }}" class="btn btn-success btn-sm"> 🛒 Add to Cart </a>
+
+            <div class="d-flex gap-2">
+              <a href="/edit-product/{{ product.id }}" class="btn btn-warning btn-sm w-50"> ✏ Edit </a>
+
+              <a href="/delete-product/{{ product.id }}" class="btn btn-danger btn-sm w-50"> 🗑 Delete </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
