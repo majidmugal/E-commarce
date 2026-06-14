@@ -18,8 +18,11 @@ class Product(db.Model):
     name = db.Column(db.String(200))
     price = db.Column(db.Float)
     description = db.Column(db.Text)
+    image = db.Column(db.String(255))
+    rating = db.Column(db.Float, default=4.5)
+    stock = db.Column(db.Integer, default=10)
+    orders = db.relationship("Order",backref="product",cascade="all, delete")
 
-    orders = db.relationship("Order", backref="product",cascade="all, delete")
 
 class Order(db.Model):
 

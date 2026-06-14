@@ -1,11 +1,101 @@
 {% extends "base.html" %} {% block content %}
 
-<div class="text-center mt-5">
-  <h1>Welcome to E-Commerce Store</h1>
+<div class="hero-banner text-white rounded-4 p-5 mb-5">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <h1 class="display-4 fw-bold">Welcome to Amazon Store 🛒</h1>
 
-  <p>Start shopping now</p>
+      <p class="lead">Discover amazing products at unbeatable prices. Shop smarter, faster and easier.</p>
 
-  <a href="/products" class="btn btn-primary"> Start Shopping </a>
+      <a href="{{ url_for('products') }}" class="btn amazon-btn btn-lg me-2"> Shop Now </a>
+
+      {% if not current_user.is_authenticated %}
+
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg"> Join Now </a>
+
+      {% endif %}
+    </div>
+
+    <div class="col-md-6 text-center">
+      <img
+        src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800"
+        class="img-fluid rounded-4 hero-image"
+      />
+    </div>
+  </div>
+</div>
+
+<h2 class="mb-4">Shop by Category</h2>
+
+<div class="row mb-5">
+  <div class="col-md-3 mb-4">
+    <div class="category-card text-center">
+      <h3>📱</h3>
+
+      <h5>Electronics</h5>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-4">
+    <div class="category-card text-center">
+      <h3>👕</h3>
+
+      <h5>Fashion</h5>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-4">
+    <div class="category-card text-center">
+      <h3>🏠</h3>
+
+      <h5>Home</h5>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-4">
+    <div class="category-card text-center">
+      <h3>🎮</h3>
+
+      <h5>Gaming</h5>
+    </div>
+  </div>
+</div>
+
+<div class="deal-section p-4 rounded-4 mb-5">
+  ```
+  <h2 class="mb-4">⚡ Today's Deals</h2>
+
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="deal-card">
+        <span class="badge bg-danger"> 40% OFF </span>
+
+        <h5 class="mt-3">Wireless Headphones</h5>
+
+        <p>Premium sound quality.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="deal-card">
+        <span class="badge bg-danger"> 30% OFF </span>
+
+        <h5 class="mt-3">Smart Watches</h5>
+
+        <p>Track your fitness.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="deal-card">
+        <span class="badge bg-danger"> 50% OFF </span>
+
+        <h5 class="mt-3">Gaming Accessories</h5>
+
+        <p>Upgrade your setup.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 {% endblock %}

@@ -1,18 +1,46 @@
 {% extends "base.html" %} {% block content %}
 
-<div class="container mt-5">
-  <div class="register-box">
-    <h2 class="text-center mb-4">Login</h2>
+<div class="auth-container">
+  <div class="row auth-card shadow-lg">
+    <div class="col-lg-6 auth-image d-none d-lg-flex">
+      <div class="auth-overlay">
+        <h1>🛒 Welcome Back</h1>
 
-    <form method="POST">
-      {{ form.hidden_tag() }}
+        <p>Login to continue shopping and explore amazing deals every day.</p>
+      </div>
+    </div>
 
-      <div class="mb-3">{{ form.email.label(class="form-label") }} {{ form.email(class="form-control") }}</div>
+    <div class="col-lg-6">
+      <div class="auth-form">
+        <h2>Login</h2>
 
-      <div class="mb-3">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control") }}</div>
+        <p class="text-muted mb-4">Access your account and continue your journey.</p>
 
-      <div class="d-grid">{{ form.submit(class="btn btn-success") }}</div>
-    </form>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.email.label(class="form-label fw-semibold") }} {{ form.email( class="form-control",
+            placeholder="Enter your email" ) }}
+          </div>
+
+          <div class="mb-4">
+            {{ form.password.label(class="form-label fw-semibold") }} {{ form.password( class="form-control",
+            placeholder="Enter your password" ) }}
+          </div>
+
+          <div class="d-grid">{{ form.submit( class="btn amazon-btn auth-btn", value="Login" ) }}</div>
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="mb-0">
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}"> Create Account </a>
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 

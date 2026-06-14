@@ -1,23 +1,52 @@
 {% extends "base.html" %} {% block content %}
 
-<div class="container mt-5">
-  ```
-  <div class="register-box">
-    <h2 class="text-center mb-4">Create Account</h2>
+<div class="auth-container">
+  <div class="row auth-card shadow-lg">
+    <div class="col-lg-6 auth-image d-none d-lg-flex">
+      <div class="auth-overlay">
+        <h1>🛍️ Join Our Store</h1>
 
-    <form method="POST">
-      {{ form.hidden_tag() }}
+        <p>Create your account and discover thousands of amazing products.</p>
+      </div>
+    </div>
 
-      <div class="mb-3">{{ form.username.label(class="form-label") }} {{ form.username(class="form-control") }}</div>
+    <div class="col-lg-6">
+      <div class="auth-form">
+        <h2>Create Account</h2>
 
-      <div class="mb-3">{{ form.email.label(class="form-label") }} {{ form.email(class="form-control") }}</div>
+        <p class="text-muted mb-4">Start your shopping journey today.</p>
 
-      <div class="mb-3">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control") }}</div>
+        <form method="POST">
+          {{ form.hidden_tag() }}
 
-      <div class="d-grid">{{ form.submit(class="btn btn-primary") }}</div>
-    </form>
+          <div class="mb-3">
+            {{ form.username.label(class="form-label fw-semibold") }} {{ form.username( class="form-control",
+            placeholder="Enter username" ) }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.email.label(class="form-label fw-semibold") }} {{ form.email( class="form-control",
+            placeholder="Enter email" ) }}
+          </div>
+
+          <div class="mb-4">
+            {{ form.password.label(class="form-label fw-semibold") }} {{ form.password( class="form-control",
+            placeholder="Create password" ) }}
+          </div>
+
+          <div class="d-grid">{{ form.submit( class="btn amazon-btn auth-btn" ) }}</div>
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="mb-0">
+            Already have an account?
+
+            <a href="{{ url_for('login') }}"> Login </a>
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
-  ```
 </div>
 
 {% endblock %}

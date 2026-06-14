@@ -1,6 +1,8 @@
-from flask import Flask, render_template,redirect, url_for , flash
+from flask import Flask, render_template,redirect, url_for , flash,request
 from flask import session
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
+from werkzeug.utils import secure_filename
 
 from models import db, User ,Product ,Order
 from forms import RegisterForm, LoginForm , ProductForm
@@ -139,10 +141,29 @@ def add_product():
 
     if form.validate_on_submit():
 
+        image_file = form.image.data
+
+        filename = None
+
+        if image_file:
+
+            filename = secure_filename(image_file.filename)
+
+            image_file.save(
+                os.path.join(
+                    app.root_path,
+                    "static/uploads",
+                    filename
+                )
+            )
+
         product = Product(
             name=form.name.data,
-            price=form.price.data,
-            description=form.description.data
+            price=float(form.price.data),
+            description=form.description.data,
+            image=filename,
+            rating=float(form.rating.data),
+            stock=int(form.stock.data)
         )
 
         db.session.add(product)
@@ -150,15 +171,13 @@ def add_product():
 
         flash("Product Added Successfully", "success")
 
-        return render_template(
-            "add_product.html",
-            form=ProductForm()
-        )
+        return redirect(url_for("products"))
 
     return render_template(
         "add_product.html",
         form=form
     )
+
 
 
 
@@ -193,9 +212,21 @@ def edit_product(id):
 
 @app.route("/products")
 def products():
-    products = Product.query.all()
-    return render_template("products.html", products=products)
 
+    search = request.args.get("search")
+
+    if search:
+        products = Product.query.filter(
+            Product.name.ilike(f"%{search}%")
+        ).all()
+    else:
+        products = Product.query.all()
+
+    return render_template(
+        "products.html",
+        products=products,
+        search=search
+    )
 
 @app.route("/add-to-cart/<int:id>")
 def add_to_cart(id):
@@ -267,7 +298,8 @@ def cart():
             "name": product.name,
             "qty": qty,
             "subtotal": subtotal,
-            "price":product.price
+            "price":product.price,
+            "image": product.image
             
         })
 
@@ -323,13 +355,11 @@ def product_detail(id):
     return render_template("product_detail.html", product=product)
 
 
-
+with app.app_context():
+    db.create_all()
 
 if __name__ == "__main__":
 
+    app.run(debug=True)
 
-    with app.app_context():
-        db.create_all()
-
-app.run(debug=True)
 

@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import DataRequired, Email, Length
+from flask_wtf.file import FileField, FileAllowed
 
 class RegisterForm(FlaskForm):
 
@@ -43,24 +44,43 @@ class LoginForm(FlaskForm):
 
 
     
-
 class ProductForm(FlaskForm):
 
+
     name = StringField(
-        "Product Name",
-        validators=[DataRequired()]
-    )
+    "Product Name",
+    validators=[DataRequired()]
+    )   
 
     price = StringField(
-        "Price",
-        validators=[DataRequired()]
+    "Price",
+    validators=[DataRequired()]
     )
 
     description = StringField(
-        "Description",
-        validators=[DataRequired()]
+    "Description",
+    validators=[DataRequired()]
+    )
+
+    image = FileField(
+        "Product Image",
+        validators=[
+            FileAllowed(["jpg", "jpeg", "png"], "Images only!")
+        ]
+    )
+
+    rating = StringField(
+    "Rating",
+    validators=[DataRequired()]
+    )
+
+    stock = StringField(
+    "Stock Quantity",
+    validators=[DataRequired()]
     )
 
     submit = SubmitField("Add Product")
+
+
     
 
